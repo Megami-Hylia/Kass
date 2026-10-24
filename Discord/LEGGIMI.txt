@@ -1,0 +1,13 @@
+LOGO KASS SU DISCORD
+
+1. Apri https://discord.com/developers/applications e crea un'app chiamata Kass.
+2. In General Information carica kass_logo.png come App Icon e salva.
+3. In Rich Presence / Art Assets carica la stessa immagine con nome kass_logo.
+4. Copia l'Application ID pubblico da General Information.
+5. Esegui Configura Discord.cmd nella cartella Kass e incolla l'ID.
+6. Riapri Kass una volta e lascia Discord desktop aperto. Il collegamento riprova automaticamente quando Discord non è disponibile.
+7. Abilita la condivisione dell'attività nelle impostazioni privacy attività di Discord.
+
+Non servono token, Client Secret o password. L'immagine viene mostrata nella scheda Rich Presence; Discord può mantenere il punto interrogativo nell'elenco delle app aggiunte manualmente.
+La presenza musicale mostra titolo, artista, copertina pubblica e tempo del brano corrente. In pausa ferma la barra e indica In pausa. Le copertine locali non sono caricate online: vengono sostituite dal logo. Gli aggiornamenti rispettano un intervallo di circa 15 secondi. Il resto della libreria non viene condiviso.
+Per disattivare, esegui di nuovo Configura Discord.cmd e premi Invio senza inserire un ID.
