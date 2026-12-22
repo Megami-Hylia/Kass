@@ -36,3 +36,10 @@ __pycache__/
 node_modules/
 .venv/
 venv/
+rust/target/
+android/build/
+android/*.apk
+android/*.idsig
+/dist/
+android/runtime/
+android/assets/
