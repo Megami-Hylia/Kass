@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Compiled interface: not counted in the repository languages.
+frontend/dist/** linguist-generated
