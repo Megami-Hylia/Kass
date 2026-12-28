@@ -9,6 +9,8 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ServiceInfo;
 import android.content.res.AssetManager;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.media.MediaMetadata;
 import android.media.session.MediaSession;
 import android.media.session.PlaybackState;
@@ -28,6 +30,7 @@ import org.json.JSONObject;
 public class KassService extends Service {
     static final int PORT = 8765;
     static final String TOGGLE = "(()=>{const a=document.querySelector('audio');if(a&&a.src){a.paused?a.play():a.pause()}})()";
+    static final String PLAY = "(()=>{const a=document.querySelector('audio');if(a&&a.src)a.play()})()";
     static final String PAUSE = "document.querySelectorAll('audio').forEach(a=>a.pause())";
     private static boolean started;
     private static String failure;
@@ -36,6 +39,8 @@ public class KassService extends Service {
     volatile boolean running = true;
     String shown = "";
     boolean playing;
+    String coverUrl = "";
+    Bitmap cover;
 
     /** Starts the Rust core once per process; null when it is ready, otherwise the message for the user. */
     static synchronized String ready(Context c) {
@@ -77,8 +82,8 @@ public class KassService extends Service {
         getSystemService(NotificationManager.class).createNotificationChannel(new NotificationChannel("music", "Riproduzione Kass", NotificationManager.IMPORTANCE_LOW));
         session = new MediaSession(this, "Kass");
         session.setCallback(new MediaSession.Callback() {
-            @Override public void onPlay() { MainActivity.js(TOGGLE); }
-            @Override public void onPause() { MainActivity.js(TOGGLE); }
+            @Override public void onPlay() { MainActivity.js(PLAY); }
+            @Override public void onPause() { MainActivity.js(PAUSE); }
             @Override public void onSkipToNext() { MainActivity.js(click("Brano successivo")); }
             @Override public void onSkipToPrevious() { MainActivity.js(click("Brano precedente")); }
         });
@@ -109,10 +114,12 @@ public class KassService extends Service {
                 String key = title + "\n" + artist + "\n" + isPlaying;
                 if (!key.equals(shown)) {
                     shown = key;
+                    loadCover(now.optString("image"));
                     playing = isPlaying;
                     if (isPlaying) wake.acquire(); else wake.release();
                     session.setMetadata(new MediaMetadata.Builder().putString(MediaMetadata.METADATA_KEY_TITLE, title)
-                        .putString(MediaMetadata.METADATA_KEY_ARTIST, artist).putLong(MediaMetadata.METADATA_KEY_DURATION, now.optLong("duration_ms")).build());
+                        .putString(MediaMetadata.METADATA_KEY_ARTIST, artist)
+                        .putBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART, cover).putLong(MediaMetadata.METADATA_KEY_DURATION, now.optLong("duration_ms")).build());
                     session.setPlaybackState(new PlaybackState.Builder()
                         .setActions(PlaybackState.ACTION_PLAY | PlaybackState.ACTION_PAUSE | PlaybackState.ACTION_PLAY_PAUSE | PlaybackState.ACTION_SKIP_TO_NEXT | PlaybackState.ACTION_SKIP_TO_PREVIOUS)
                         .setState(isPlaying ? PlaybackState.STATE_PLAYING : PlaybackState.STATE_PAUSED, now.optLong("progress_ms"), isPlaying ? 1 : 0).build());
@@ -125,13 +132,33 @@ public class KassService extends Service {
         }
     }
 
+    /** Fetches the cover only when the song changes; without a network the notification simply has no picture. */
+    void loadCover(String image) {
+        if (image.equals(coverUrl)) return;
+        coverUrl = image;
+        cover = null;
+        try {
+            HttpURLConnection c = (HttpURLConnection) new URL(image.startsWith("/") ? "http://127.0.0.1:" + PORT + image : image).openConnection();
+            c.setConnectTimeout(2000);
+            c.setReadTimeout(3000);
+            try (InputStream in = c.getInputStream()) { cover = BitmapFactory.decodeStream(in); }
+            // Large pictures would exceed what a notification may carry.
+            if (cover != null && Math.max(cover.getWidth(), cover.getHeight()) > 512) {
+                float k = 512f / Math.max(cover.getWidth(), cover.getHeight());
+                cover = Bitmap.createScaledBitmap(cover, Math.max(1, Math.round(cover.getWidth() * k)), Math.max(1, Math.round(cover.getHeight() * k)), true);
+            }
+        } catch (Exception ignored) {
+            // no picture
+        }
+    }
+
     PendingIntent action(String name) {
         return PendingIntent.getService(this, name.hashCode(), new Intent(this, KassService.class).putExtra("action", name), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
     Notification notification(String title, String text) {
         PendingIntent open = PendingIntent.getActivity(this, 0, new Intent(this, MainActivity.class), PendingIntent.FLAG_IMMUTABLE);
-        return new Notification.Builder(this, "music").setSmallIcon(R.drawable.icon).setContentTitle(title).setContentText(text)
+        return new Notification.Builder(this, "music").setSmallIcon(R.drawable.notification).setLargeIcon(cover).setContentTitle(title).setContentText(text)
             .setContentIntent(open).setOngoing(true).setVisibility(Notification.VISIBILITY_PUBLIC)
             .addAction(new Notification.Action.Builder(android.R.drawable.ic_media_previous, "Precedente", action("previous")).build())
             .addAction(new Notification.Action.Builder(playing ? android.R.drawable.ic_media_pause : android.R.drawable.ic_media_play, playing ? "Pausa" : "Riproduci", action("toggle")).build())

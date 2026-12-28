@@ -2,6 +2,7 @@ package it.kass.app;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.content.pm.ActivityInfo;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
@@ -20,6 +21,10 @@ import android.widget.FrameLayout;
 public class MainActivity extends Activity {
     static final int BACKGROUND = Color.rgb(16, 12, 23);
     static volatile MainActivity live;
+    /** Closes the topmost thing (menu, dialog, queue, page); false when already on the home page. */
+    static final String BACK = "(()=>{const c=s=>{const e=document.querySelector(s);if(e)e.click();return !!e};"
+        + "if(document.querySelector('.dropdown,.track-volume-panel')){document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));return true}"
+        + "return c('dialog[open] .modal-heading .icon-button')||c('[aria-label=\"Chiudi coda\"]')||c('.back-button')||c('.mobile-nav button:first-child:not(.active)')})()";
     WebView web;
     ValueCallback<Uri[]> chooser;
 
@@ -27,6 +32,8 @@ public class MainActivity extends Activity {
     public void onCreate(Bundle state) {
         super.onCreate(state);
         live = this;
+        // Sideways a phone would get the desktop layout in a 360px high window; tablets can rotate.
+        if (getResources().getConfiguration().smallestScreenWidthDp < 600) setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
         getWindow().setStatusBarColor(BACKGROUND);
         getWindow().setNavigationBarColor(BACKGROUND);
         web = new WebView(this);
@@ -127,9 +134,8 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        // Back never closes Kass: the music keeps playing, like closing the app to the home screen.
-        if (web.canGoBack()) web.goBack();
-        else moveTaskToBack(true);
+        // On the home page Back never closes Kass: the music keeps playing, like going to the home screen.
+        web.evaluateJavascript(BACK, handled -> { if (!"true".equals(handled)) moveTaskToBack(true); });
     }
 
     @Override

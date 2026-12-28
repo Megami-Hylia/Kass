@@ -1,5 +1,14 @@
 # Aggiornamenti
 
+## Android 3.1.0 — 28 dicembre 2026
+
+- Interfaccia rivista per il telefono: testi leggibili, tasti più grandi, titoli su due righe, niente contenuti tagliati.
+- Player a tutto schermo che sta in una schermata, con il volume del singolo brano; tasto "successivo" nel mini player.
+- Menu dei brani in basso, sopra il player; Importazioni raggiungibile dalla libreria.
+- Il tasto Indietro chiude menu, finestre e pagine prima di uscire dall'app.
+- Notifica con copertina e icona di Kass; il comando "pausa" di sistema non fa più ripartire la musica ferma.
+- Schermo in verticale sui telefoni. Nessuna modifica all'interfaccia per PC.
+
 ## 2.0.0 — 22 dicembre 2026
 
 - Kass riscritto in Rust: un solo Kass.exe con finestra, libreria e API; nessun Python, nessuna DLL WebView2 separata.

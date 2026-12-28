@@ -16,7 +16,7 @@ bt = sdk / "build-tools" / "35.0.0"
 android = sdk / "platforms" / "android-35" / "android.jar"
 ndk = max((sdk / "ndk").iterdir())
 build = app / "build"
-VERSION_CODE, VERSION_NAME = "1", "3.0.0"
+VERSION_CODE, VERSION_NAME = "2", "3.1.0"
 
 
 def run(*args, **kw):

@@ -1,4 +1,4 @@
-# Kass per Android 3.0.0
+# Kass per Android 3.1.0
 
 Stesso motore di Kass per Windows (Rust: libreria SQLite, API, importazioni YouTube, volume uniforme) e stessa interfaccia, nella versione per telefono. Android 8.0 o successivo, processori ARM64.
 

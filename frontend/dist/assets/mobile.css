@@ -1,0 +1,151 @@
+/* Phone layout, loaded after the compiled stylesheet. Desktop windows are wider than 640px and are not affected. */
+.mobile-next,.mobile-imports{display:none}
+@media(max-width:640px){
+*{-webkit-tap-highlight-color:transparent}
+button,a,label{touch-action:manipulation}
+button:active:not(:disabled){opacity:.65}
+::-webkit-scrollbar{width:0;height:0}
+.main-content,.modal,.queue-panel{overscroll-behavior:contain}
+.main-content{background:radial-gradient(at 85% 0,#54218c14,#0000 55%),#100c17}
+.main-content:focus{outline:none}
+
+/* Top bar */
+.topbar{background:#100c17f2;height:60px;padding:0 18px}
+.import-top{display:none}
+.storage-button{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%}
+.storage-button>span{display:none}
+.page-content{padding:14px 18px 0}
+.page-heading{margin-bottom:18px}
+.page-heading .eyebrow,.collection-hero .eyebrow,.fullscreen-player>.eyebrow{font-size:11px;letter-spacing:1.4px}
+.page-heading h1{font-size:26px}
+.page-heading>.button{min-height:44px;padding:10px 16px;font-size:13px}
+.back-button{min-height:44px;margin-top:-6px;font-size:14px}
+
+/* Home */
+.hero{min-height:0}
+.hero-copy{padding:24px 20px}
+.hero-kicker{margin-bottom:14px;font-size:11px;letter-spacing:1px}
+.hero h2{font-size:36px;letter-spacing:-1.4px}
+.hero-copy>p{max-width:200px;margin-top:12px;font-size:14px;line-height:1.55}
+.hero-actions{margin-top:18px}
+.hero-actions .button{min-height:46px;padding:10px 20px;font-size:14px}
+.hero-art{width:44%;height:170px;right:-14px;bottom:0}
+.shadow-emblem{height:170px}
+.home-section{margin-top:26px}
+.section-heading{align-items:center;margin-bottom:12px}
+.section-heading h2{font-size:20px}
+.section-heading p{font-size:13px}
+.section-heading .text-button,.library-track-title .text-button{flex:none;max-width:none;min-height:44px;font-size:13px}
+.collection-tile{min-height:64px}
+.collection-tile strong{font-size:15px}
+.collection-tile span{font-size:13px}
+.music-grid{gap:20px 14px}
+.music-card>strong{font-size:15px}
+.music-card>p{font-size:13px}
+.cover-stamp{display:none}
+.new-playlist-card strong{font-size:14px}
+.new-playlist-card p{font-size:13px}
+.starter-card>p,.starter-bottom,.demo-callout p,.demo-callout>.button{font-size:13px}
+.starter-caption{font-size:11px}
+.demo-callout strong{font-size:15px}
+.page-footer{margin-top:12px;padding:18px 0;font-size:12px}
+
+/* Song rows: the whole row plays, so the number column gives its space to the title */
+.track-row{grid-template-columns:minmax(0,1fr) 88px;min-height:68px;padding:6px 0}
+.row-play{display:none}
+.track-title-button{gap:12px;min-height:56px}
+.track-title-button>.cover{width:50px;height:50px;flex:none}
+.track-name strong,.queue-item strong{font-size:15px;line-height:1.3;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}
+.track-name small{margin-top:4px;font-size:13px}
+.track-actions{grid-column:2}
+.track-actions .icon-button{width:44px;min-width:44px}
+.results-heading>span,.library-stats,.library-stats strong,.section-intro{font-size:13px}
+.library-stats{align-items:center;gap:16px}
+.library-stats+.home-section{margin-top:6px}
+.mobile-imports{display:inline-flex;min-height:44px;margin-left:auto;font-size:13px}
+.search-field{margin:16px 0 20px;padding:4px 12px}
+
+/* Song menu and song volume: sheets at the bottom, never hidden behind the player */
+.dropdown,.track-row:last-child .dropdown,.track-volume-panel{position:fixed;inset:auto 8px 8px;width:auto;z-index:60;padding:8px;border-radius:18px;box-shadow:0 0 0 100vmax #050307b3}
+.dropdown:before{content:"";position:fixed;inset:0;z-index:-1}
+.dropdown>button{min-height:50px;padding:12px 14px;gap:14px;font-size:15px}
+.main-content:has(.dropdown){z-index:40;position:relative}
+.track-volume-panel{padding:20px}
+.track-volume-panel>p,.track-volume-label,.track-volume-panel>.text-button{font-size:14px}
+.track-volume-panel .eyebrow{font-size:11px}
+.track-volume-panel>input{height:36px}
+.track-volume-panel>.text-button{min-height:44px}
+
+/* Playlist page */
+.collection-hero{gap:16px;padding:6px 0 8px}
+.collection-hero>.cover{width:172px;height:172px}
+.collection-hero>div:last-child{text-align:center}
+.collection-hero h1{font-size:28px;overflow-wrap:anywhere}
+.collection-hero p{margin-top:8px;font-size:14px}
+.collection-meta{justify-content:center;font-size:13px}
+.collection-toolbar{justify-content:center}
+.collection-toolbar .large-play{width:58px;height:58px}
+.collection-toolbar>.button{min-height:44px;font-size:13px}
+.collection-toolbar .icon-button{width:44px;height:44px}
+
+/* Mini player and navigation */
+.player{height:66px;gap:4px;padding:0 6px 0 10px}
+.now-title strong{font-size:14px}
+.now-title>span{font-size:12px}
+.mobile-play{width:44px;min-width:44px;flex:none}
+.mobile-next{display:grid;color:#c9bdd4}
+.mobile-nav{background:#100c17;padding:6px 12px}
+.mobile-nav button{flex:1;min-height:56px;gap:5px}
+.mobile-nav button>span{font-size:12px}
+
+/* Full-screen player: everything fits without scrolling */
+.modal[open]:has(.fullscreen-player){width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;padding:12px 22px 18px;border:0;border-radius:0;display:flex;flex-direction:column}
+.modal-heading:has(+.fullscreen-player){flex:none;margin-bottom:0}
+.modal-heading:has(+.fullscreen-player) h2{font-size:17px}
+.fullscreen-player{flex:1;min-height:0;padding:0;display:flex;flex-direction:column}
+.fullscreen-player>.eyebrow{display:none}
+.fullscreen-player>.cover{flex:none;width:min(100%,44dvh);height:auto;aspect-ratio:1;max-width:none;margin:auto}
+.fullscreen-title{flex:none;margin:18px 0 0}
+.fullscreen-title h2{font-size:21px;font-weight:650;line-height:1.3;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.fullscreen-title p{color:#a99cb6;font-size:15px}
+.fullscreen-title .icon-button{width:48px;min-width:48px;height:48px}
+.fullscreen-player .progress-line{order:1;flex:none;height:44px;margin-top:10px}
+.fullscreen-player .progress-line>span{color:#a99cb6;font-size:13px}
+.fullscreen-player .progress-line input::-webkit-slider-thumb{width:18px;height:18px}
+.fullscreen-player .transport{order:2;flex:none;justify-content:space-between;gap:0;margin-top:6px}
+.fullscreen-player .transport .icon-button{width:52px;min-width:52px;height:52px}
+.fullscreen-player .transport .icon-button>svg{width:25px;height:25px}
+.fullscreen-player .play-button{flex:none;width:68px;height:68px}
+.fullscreen-player .play-button>svg{width:30px;height:30px}
+.fullscreen-footer{order:3;flex:none;margin-top:14px}
+.fullscreen-footer .text-button,.fullscreen-footer .track-volume-control>button{width:auto;min-height:44px;gap:8px;font-size:14px;display:inline-flex;align-items:center}
+.fullscreen-footer .track-volume-control>button:after{content:"Volume brano"}
+
+/* Queue */
+.queue-panel{padding:16px 18px;bottom:144px}
+.queue-panel h3{margin:20px 0 10px;font-size:12px}
+.queue-panel>.muted,.queue-track small,.queue-current small{font-size:13px}
+.queue-heading .icon-button{width:44px;height:44px}
+.queue-subheading .text-button{min-height:44px;font-size:13px}
+.queue-reorder .icon-button{width:36px;min-width:36px}
+.queue-track>span{font-size:12px}
+
+/* Dialogs and forms */
+.modal{max-width:calc(100vw - 16px);padding:18px}
+.modal-description,.form-stack label:not(.file-drop),.notice-box p,.checkbox-label span,.local-storage-intro p{font-size:14px}
+.segmented>button{font-size:13px}
+.fine-print,.optional,.playlist-cover-editor .fine-print{font-size:12px}
+.playlist-cover-editor{gap:14px}
+.playlist-cover-editor>div:last-child{min-width:0}
+.playlist-cover-editor .button{max-width:100%;padding:10px 14px;font-size:13px;white-space:normal}
+.empty-state{min-height:240px}
+.empty-state p,.job-content p,.job>span:last-of-type,.job .button{font-size:13px}
+.job-content strong{font-size:15px}
+.job .button{min-height:44px}
+.toast{bottom:156px;font-size:14px}
+}
+/* Keyboard open: leave the room to what is being typed */
+@media(max-width:640px) and (max-height:500px){
+.mobile-nav,.player{display:none}
+.app-shell{padding-bottom:0}
+}
